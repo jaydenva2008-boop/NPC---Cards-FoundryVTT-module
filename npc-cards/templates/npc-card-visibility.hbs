@@ -1,0 +1,181 @@
+ 
+<div class="npc-card-editor-window">
+ 
+  <div class="npc-card-editor-scroll">
+ 
+  <p class="hint npc-card-editor-intro">
+    Customize the card your players see when they open this NPC.
+    Nothing is shown to players until you save.
+  </p>
+ 
+  <fieldset>
+    <legend>Identity</legend>
+ 
+    <div class="form-group">
+      <label for="npc-card-display-name">Name shown to players</label>
+      <div class="form-fields">
+        <input
+          id="npc-card-display-name"
+          type="text"
+          name="displayName"
+          value="{{card.displayName}}"
+          placeholder="Leave empty to use the NPC's actual name"
+        >
+      </div>
+      <p class="hint">The original NPC name remains unchanged in Foundry.</p>
+    </div>
+ 
+    <div class="form-group">
+      <label for="npc-card-subtitle">Subtitle</label>
+      <div class="form-fields">
+        <input
+          id="npc-card-subtitle"
+          type="text"
+          name="subtitle"
+          value="{{card.subtitle}}"
+          placeholder="e.g. Human Rogue, 33, Chaotic Neutral"
+        >
+      </div>
+      <p class="hint">Shown as the small line under the name on the card.</p>
+    </div>
+  </fieldset>
+ 
+  <fieldset class="npc-card-design-picker">
+    <legend>Card design</legend>
+ 
+    <div class="npc-card-design-grid">
+      {{#each designs as |design|}}
+        <label class="npc-card-design-option is-{{design.id}}">
+          <input
+            type="radio"
+            name="design"
+            value="{{design.id}}"
+            {{#if design.checked}}checked{{/if}}
+          >
+          <span class="npc-card-design-swatch" aria-hidden="true"></span>
+          <span class="npc-card-design-text">
+            <strong>{{design.label}}</strong>
+            <span class="hint">{{design.blurb}}</span>
+          </span>
+        </label>
+      {{/each}}
+    </div>
+ 
+    <p class="hint">Use Save &amp; Preview to see the card exactly as your players will.</p>
+  </fieldset>
+ 
+  <fieldset>
+    <legend>Visible statistics</legend>
+ 
+    <p class="hint">Choose which statistics appear on the card.</p>
+ 
+    <div class="npc-card-stat-options">
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-str" {{#if visibility.stats.str}}checked{{/if}}>
+        Strength (STR)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-dex" {{#if visibility.stats.dex}}checked{{/if}}>
+        Dexterity (DEX)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-con" {{#if visibility.stats.con}}checked{{/if}}>
+        Constitution (CON)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-int" {{#if visibility.stats.int}}checked{{/if}}>
+        Intelligence (INT)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-wis" {{#if visibility.stats.wis}}checked{{/if}}>
+        Wisdom (WIS)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-cha" {{#if visibility.stats.cha}}checked{{/if}}>
+        Charisma (CHA)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-prof" {{#if visibility.stats.prof}}checked{{/if}}>
+        Proficiency bonus (PROF)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-ac" {{#if visibility.stats.ac}}checked{{/if}}>
+        Armor Class (AC)
+      </label>
+ 
+      <label class="checkbox">
+        <input type="checkbox" name="showStat-hp" {{#if visibility.stats.hp}}checked{{/if}}>
+        Hit Points (HP)
+      </label>
+ 
+    </div>
+  </fieldset>
+ 
+  <div class="npc-card-sections">
+ 
+    {{#each sections as |section|}}
+ 
+      <fieldset class="npc-card-section-editor" data-section-id="{{section.id}}">
+        <legend>{{#if section.title}}{{section.title}}{{else}}Section{{/if}}</legend>
+ 
+        <div class="form-group">
+          <label>Section title</label>
+          <div class="form-fields">
+            <input
+              type="text"
+              name="section-title"
+              value="{{section.title}}"
+              placeholder="Enter section title..."
+            >
+          </div>
+        </div>
+ 
+        <div class="form-group stacked">
+          <label>Section content</label>
+          <div class="form-fields">
+            <textarea
+              name="section-text"
+              rows="5"
+              placeholder="Write the information here..."
+            >{{section.text}}</textarea>
+          </div>
+          <p class="hint">Leave a blank line between paragraphs. Start a paragraph with a quotation mark to set it as read-aloud text.</p>
+        </div>
+ 
+        <div class="form-group">
+          <label class="checkbox">
+            <input type="checkbox" name="section-public" {{#if section.public}}checked{{/if}}>
+            Show this section to players
+          </label>
+        </div>
+ 
+      </fieldset>
+ 
+    {{/each}}
+ 
+  </div>
+ 
+  </div>
+ 
+  <footer class="form-footer">
+    <button type="button" data-action="previewCard">
+      <i class="fa-solid fa-eye" inert></i>
+      <span>Save &amp; Preview</span>
+    </button>
+ 
+    <button type="button" class="bright" data-action="saveChanges">
+      <i class="fa-solid fa-floppy-disk" inert></i>
+      <span>Save Changes</span>
+    </button>
+  </footer>
+ 
+</div>
+ 

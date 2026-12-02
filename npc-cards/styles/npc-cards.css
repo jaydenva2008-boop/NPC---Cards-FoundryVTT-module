@@ -1,0 +1,2775 @@
+ 
+/* =====================================================
+   NPC CARDS
+===================================================== */
+ 
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Cardo:ital,wght@0,400;0,700;1,400&family=Cinzel:wght@400;600;700;900&family=Cormorant+SC:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Fjalla+One&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap');
+ 
+ 
+/* =====================================================
+   FOUNDRY INTEGRATION
+   Everything outside the cards themselves uses Foundry's own
+   theme variables (with fallbacks), so the editor and the NPC
+   tab follow the light / dark theme and sit in the same visual
+   language as the rest of the interface. Controls (buttons,
+   inputs, checkboxes, fieldsets) are left to Foundry's styles.
+===================================================== */
+ 
+.npc-cards {
+  /* dnd5e's own blood-red / gold when that system is active */
+  --npc-accent: var(--dnd5e-color-blood, var(--color-warm-2, #8a1d12));
+  --npc-gold: var(--dnd5e-color-gold, #b59e54);
+  --npc-border: var(--color-border-light-2, rgba(128, 128, 128, 0.4));
+  --npc-hint: var(--color-form-hint, var(--color-text-secondary, #888));
+}
+ 
+ 
+/* =====================================================
+   NPC TAB LAUNCHER  (inside the dnd5e NPC sheet)
+===================================================== */
+ 
+.npc-card-editor-launcher {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  padding: 24px;
+  text-align: center;
+}
+ 
+.npc-card-launcher-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(100%, 340px);
+}
+ 
+.npc-card-launcher-icon {
+  color: var(--npc-accent);
+  font-size: 2.75rem;
+}
+ 
+.npc-card-launcher-content h2 {
+  width: 100%;
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--npc-gold);
+}
+ 
+.npc-card-launcher-content .hint {
+  margin: 0 0 8px;
+  color: var(--npc-hint);
+}
+ 
+.npc-card-launcher-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+ 
+.npc-card-launcher-buttons button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+ 
+ 
+/* =====================================================
+   DM EDITOR
+   (a standard Foundry form: .standard-form, fieldsets,
+   .form-group / .form-fields, .hint, .form-footer)
+===================================================== */
+ 
+/* The window content is a column: the form scrolls, the buttons stay put. */
+ 
+.npc-card-editor-app .window-content {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 12px 14px;
+  overflow: hidden;
+}
+ 
+.npc-card-editor-window {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-height: 0;
+}
+ 
+.npc-card-editor-scroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 1rem;
+  min-height: 0;
+  padding-right: 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+ 
+.npc-card-editor-window fieldset {
+  margin: 0;
+}
+ 
+.npc-card-editor-window legend {
+  font-weight: bold;
+}
+ 
+.npc-card-editor-window input[type="text"],
+.npc-card-editor-window textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+ 
+.npc-card-editor-window textarea {
+  min-height: 6.5em;
+  resize: vertical;
+}
+ 
+.npc-card-editor-window .hint {
+  margin: 0;
+  color: var(--npc-hint);
+  font-size: var(--font-size-12, 0.85em);
+}
+ 
+.npc-card-sections {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+ 
+.npc-card-stat-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 6px 14px;
+  margin-top: 6px;
+}
+ 
+.npc-card-stat-options label.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+ 
+.npc-card-editor-window .form-footer {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--npc-border);
+}
+ 
+.npc-card-editor-window .form-footer button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+ 
+ 
+/* DESIGN PICKER */
+ 
+.npc-card-design-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 8px;
+}
+ 
+.npc-card-design-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--npc-border);
+  border-radius: 6px;
+  background: var(--color-fieldset-background, rgba(128, 128, 128, 0.06));
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s, box-shadow 0.15s;
+}
+ 
+.npc-card-design-option:hover {
+  border-color: var(--npc-gold);
+}
+ 
+.npc-card-design-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+ 
+.npc-card-design-option:has(input:checked) {
+  border-color: var(--npc-accent);
+  background: color-mix(in srgb, var(--npc-accent) 14%, transparent);
+  box-shadow: 0 0 0 1px var(--npc-accent);
+}
+ 
+.npc-card-design-option:has(input:focus-visible) {
+  outline: 2px solid var(--npc-gold);
+  outline-offset: 2px;
+}
+ 
+.npc-card-design-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+ 
+.npc-card-design-text strong {
+  line-height: 1.2;
+}
+ 
+.npc-card-design-text .hint {
+  line-height: 1.25;
+}
+ 
+.npc-card-design-swatch {
+  flex: none;
+  width: 42px;
+  height: 56px;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-classic .npc-card-design-swatch {
+  border: 2px solid #b8963c;
+  background:
+    linear-gradient(#8a1d12, #8a1d12) 6px 8px / 22px 3px,
+    linear-gradient(#8a1d12, #8a1d12) 6px 32px / 30px 2px,
+    linear-gradient(#a99a6c, #a99a6c) 6px 38px / 26px 2px,
+    linear-gradient(#a99a6c, #a99a6c) 6px 43px / 20px 2px,
+    linear-gradient(160deg, #efe6c8, #ddcf9f);
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-modern .npc-card-design-swatch {
+  border: 2px solid #d3b784;
+  background:
+    radial-gradient(circle at 12px 14px, #6b3a2c 0 7px, transparent 8px),
+    linear-gradient(#c8564f, #c8564f) 0 25px / 100% 2px,
+    repeating-linear-gradient(transparent 0 5px, rgba(79, 134, 166, 0.55) 5px 6px) 0 27px / 100% 100%,
+    #f7f0dc;
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-book .npc-card-design-swatch {
+  border: 2px solid #e2b43c;
+  background:
+    linear-gradient(#e2b43c, #e2b43c) 6px 10px / 22px 6px,
+    linear-gradient(#f6efd6, #f6efd6) 6px 22px / 28px 2px,
+    linear-gradient(#f6efd6, #f6efd6) 6px 28px / 22px 2px,
+    #141f4f;
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-statblock .npc-card-design-swatch {
+  border: 1px solid #c9b78f;
+  background:
+    linear-gradient(#e69a28, #e69a28) 0 0 / 100% 4px,
+    linear-gradient(#e69a28, #e69a28) 0 100% / 100% 4px,
+    linear-gradient(#58180d, #58180d) 5px 12px / 20px 3px,
+    linear-gradient(#58180d, #58180d) 5px 22px / 32px 1px,
+    linear-gradient(#8a7a58, #8a7a58) 5px 28px / 30px 2px,
+    linear-gradient(#8a7a58, #8a7a58) 5px 34px / 24px 2px,
+    #fdf1dc;
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-sheet .npc-card-design-swatch {
+  border: 1px solid #b59e54;
+  background:
+    linear-gradient(#b59e54, #b59e54) 5px 24px / 32px 1px,
+    linear-gradient(#8b1c1c, #8b1c1c) 5px 14px / 22px 5px,
+    radial-gradient(circle at 12px 8px, #b59e54 0 4px, transparent 5px),
+    linear-gradient(#3b3733, #2a2724);
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-scroll .npc-card-design-swatch {
+  background:
+    linear-gradient(#6b4423, #6b4423) 0 0 / 100% 6px,
+    linear-gradient(#6b4423, #6b4423) 0 100% / 100% 6px,
+    linear-gradient(#5a3a1c, #5a3a1c) 10px 22px / 22px 2px,
+    linear-gradient(#5a3a1c, #5a3a1c) 10px 28px / 18px 2px,
+    linear-gradient(90deg, #d8c08c, #efe0b8 20%, #efe0b8 80%, #d8c08c);
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-tablet .npc-card-design-swatch {
+  border-radius: 20px 20px 4px 4px;
+  background:
+    linear-gradient(#e6d3a0, #e6d3a0) 9px 14px / 24px 2px,
+    linear-gradient(#e6d3a0, #e6d3a0) 13px 22px / 16px 2px,
+    linear-gradient(#a8a398, #a8a398) 8px 34px / 26px 1px,
+    linear-gradient(160deg, #7a766d, #4a4843);
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-guild .npc-card-design-swatch {
+  border: 2px solid #c9a24b;
+  background:
+    radial-gradient(circle at 12px 14px, #e8d6a8 0 6px, transparent 7px),
+    linear-gradient(#c9a24b, #c9a24b) 22px 10px / 14px 2px,
+    linear-gradient(#c9a24b, #c9a24b) 22px 16px / 10px 2px,
+    linear-gradient(#efe2c0, #efe2c0) 0 30px / 100% 100%,
+    #2b1d14;
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-dossier .npc-card-design-swatch {
+  border: 2px solid #5a3b25;
+  background:
+    radial-gradient(circle at 34px 8px, #a32a22 0 5px, transparent 6px),
+    radial-gradient(circle at 14px 12px, #c9a24b 0 2px, transparent 3px),
+    linear-gradient(#4a3a28, #4a3a28) 17px 24px / 16px 2px,
+    linear-gradient(#4a3a28, #4a3a28) 8px 32px / 26px 1px,
+    linear-gradient(#e8d8ae, #e8d8ae) 4px 4px / 30px 44px,
+    #3a2a1d;
+  background-repeat: no-repeat;
+}
+ 
+.npc-card-design-option.is-wanted .npc-card-design-swatch {
+  border: 2px solid #6b4a24;
+  background:
+    linear-gradient(#2a1608, #2a1608) 5px 5px / 28px 7px,
+    linear-gradient(#6b4a24, #6b4a24) 9px 18px / 20px 18px,
+    linear-gradient(160deg, #e6cf9b, #cfae6c);
+  background-repeat: no-repeat;
+}
+ 
+ 
+/* =====================================================
+   PLAYER CARD WINDOW
+   The window keeps Foundry's own frame, header and theme; only
+   the content area is padded. The card floats on it with its
+   own shadow, in both light and dark mode.
+===================================================== */
+ 
+.npc-card-player-app .window-content {
+  padding: 16px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+ 
+.npc-card-player {
+  --npc-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='420'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.007 0.009' numOctaves='4' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.76  0 0 0 0 0.64  0 0 0 0 0.38  0 0 0 0.75 -0.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+ 
+  container-type: inline-size;
+  container-name: npc;
+  width: 100%;
+  min-width: 0;
+}
+ 
+.npc-card-player :where(figure, h1, h2, h3, p, ul, dl, dd) {
+  margin: 0;
+}
+ 
+.npc-card-player :where(h1, h2, h3) {
+  padding: 0;
+  border: 0;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+ 
+.npc-card-player :where(ul, dl) {
+  padding: 0;
+}
+ 
+.npc-card-player :where(p) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+ 
+.npc-card-player img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+  border: none;
+  box-shadow: none;
+}
+ 
+ 
+/* =====================================================
+   CLASSIC
+   A monster-manual page: warm parchment, a double gold
+   rule with diamond corners, a gold-framed portrait, a red
+   tapered stat strip and Cinzel headings.
+===================================================== */
+ 
+.npc-card-classic {
+  --ink: #2a2118;
+  --red: var(--dnd5e-color-blood, #8a1d12);
+  --red-deep: color-mix(in srgb, var(--red) 60%, #000);
+  --gold: var(--dnd5e-color-gold, #b8963c);
+ 
+  position: relative;
+  box-sizing: border-box;
+  padding: 14px;
+  background: var(--npc-noise), linear-gradient(165deg, #f3ebcf, #e6d9b0);
+  color: var(--ink);
+  font-family: "EB Garamond", "Cardo", Georgia, serif;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.5),
+    inset 0 0 70px rgba(120, 80, 20, 0.28);
+}
+ 
+/* Diamond ornaments on the four corners of the double rule */
+ 
+.npc-card-classic::before,
+.npc-card-classic::after,
+.npc-card-classic-frame::before,
+.npc-card-classic-frame::after {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  width: 11px;
+  height: 11px;
+  background: var(--gold);
+  box-shadow: 0 0 0 3px #eadfba;
+  transform: rotate(45deg);
+}
+ 
+.npc-card-classic::before        { top: 9.5px;    left: 9.5px; }
+.npc-card-classic::after         { bottom: 9.5px; right: 9.5px; }
+.npc-card-classic-frame::before  { top: -6.5px;   right: -6.5px; }
+.npc-card-classic-frame::after   { bottom: -6.5px; left: -6.5px; }
+ 
+.npc-card-classic-frame {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 32%) minmax(0, 1fr);
+  gap: 34px;
+  align-items: start;
+  padding: 32px 36px 38px;
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: -8px;
+}
+ 
+.npc-card-classic-left,
+.npc-card-classic-right {
+  min-width: 0;
+}
+ 
+/* Portrait in a gilded frame */
+ 
+.npc-card-classic-portrait {
+  margin-bottom: 26px;
+  padding: 6px;
+  background: linear-gradient(145deg, #dcbd62, #9a7826 55%, #e3c872);
+  box-shadow: 0 6px 14px rgba(40, 25, 5, 0.4);
+}
+ 
+.npc-card-player .npc-card-classic-portrait img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid #3a2a12;
+  background: #cfc29a;
+}
+ 
+/* Name, fading red rule, small-caps subtitle */
+ 
+.npc-card-classic-heading {
+  margin-bottom: 4px;
+}
+ 
+.npc-card-classic-heading h1,
+.npc-card-classic-section h2 {
+  color: var(--red-deep);
+  font-family: "Cinzel", "Fjalla One", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+ 
+.npc-card-classic-heading h1 {
+  font-size: clamp(2em, 4.4vw, 3.1em);
+  font-size: clamp(2em, 4.6cqi, 3.1em);
+}
+ 
+.npc-card-classic-heading h1::after,
+.npc-card-classic-section h2::after {
+  content: "";
+  display: block;
+  height: 3px;
+  margin-top: 8px;
+  background: linear-gradient(
+    90deg,
+    var(--red) 0%,
+    var(--red) 52%,
+    rgba(138, 29, 18, 0) 92%
+  );
+}
+ 
+.npc-card-classic-subtitle {
+  margin-top: 12px;
+  font-size: 1.35em;
+  font-style: italic;
+  font-variant: small-caps;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+  white-space: normal;
+}
+ 
+/* Stat strip: tapered red rules around the ability row */
+ 
+.npc-card-classic-statblock {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 26px;
+}
+ 
+.npc-card-classic-statblock::before,
+.npc-card-classic-statblock::after {
+  content: "";
+  display: block;
+  height: 6px;
+  background: var(--red);
+  clip-path: polygon(0 50%, 1.5% 0, 98.5% 0, 100% 50%, 98.5% 100%, 1.5% 100%);
+}
+ 
+.npc-card-classic-abilities {
+  display: flex;
+  text-align: center;
+}
+ 
+.npc-card-classic-abilities > div {
+  flex: 1 1 0;
+  min-width: 0;
+}
+ 
+.npc-card-classic-abilities b {
+  display: block;
+  color: var(--red);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72em;
+  letter-spacing: 0.14em;
+}
+ 
+.npc-card-classic-abilities span {
+  display: block;
+  font-size: 1.55em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+ 
+.npc-card-classic-abilities i {
+  display: block;
+  color: #6a5a45;
+  font-size: 0.92em;
+  font-style: normal;
+}
+ 
+.npc-card-classic-abilities i:not(:empty)::before { content: "("; }
+.npc-card-classic-abilities i:not(:empty)::after  { content: ")"; }
+ 
+.npc-card-classic-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 26px;
+  list-style: none;
+  font-size: 1.12em;
+}
+ 
+.npc-card-classic-vitals strong {
+  margin-right: 4px;
+  color: var(--red);
+  font-weight: 700;
+}
+ 
+/* Sections */
+ 
+.npc-card-classic-section {
+  min-width: 0;
+  margin: 0 0 24px;
+}
+ 
+.npc-card-classic-section h2 {
+  margin-bottom: 12px;
+  font-size: 1.3em;
+  letter-spacing: 0.08em;
+}
+ 
+.npc-card-classic-section p {
+  margin: 0 0 0.8em;
+  font-size: 1.12em;
+  line-height: 1.55;
+  text-align: justify;
+  hyphens: auto;
+}
+ 
+.npc-card-classic-left .npc-card-classic-section p {
+  font-size: 1.05em;
+}
+ 
+.npc-card-classic-section p:last-child {
+  margin-bottom: 0;
+}
+ 
+.npc-card-classic-section p.is-quote {
+  padding-left: 14px;
+  border-left: 3px solid rgba(138, 29, 18, 0.55);
+  font-style: italic;
+}
+ 
+ 
+/* =====================================================
+   INDEX CARD  ("modern")
+   A cream index card: round portrait with a double ring,
+   shield / heart / pentagon badges, boxed ability scores and
+   a blue-ruled panel with a red header line.
+===================================================== */
+ 
+.npc-card-modern {
+  --ink: #241d16;
+  --brown: #6b3a2c;
+  --rose: #7a2f33;
+ 
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--npc-noise), #f8f1de;
+  color: var(--ink);
+  font-family: "Libre Baskerville", Georgia, serif;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+ 
+.npc-card-modern-head {
+  display: grid;
+  grid-template-columns: minmax(0, 150px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+  padding: 26px 24px 18px;
+  border-bottom: 2px solid #c8564f;
+}
+ 
+.npc-card-modern-portrait {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 50%;
+  background: #d9ccb0;
+  box-shadow:
+    0 0 0 4px #f8f1de,
+    0 0 0 6px #d3b784,
+    0 8px 16px rgba(60, 35, 15, 0.35);
+}
+ 
+.npc-card-player .npc-card-modern-portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 22%;
+}
+ 
+.npc-card-modern-id {
+  min-width: 0;
+}
+ 
+.npc-card-modern-name {
+  color: var(--brown);
+  font-family: "Cormorant SC", "Cinzel", Georgia, serif;
+  font-size: 2.1em;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+ 
+.npc-card-modern-subtitle {
+  margin-top: 6px;
+  color: #4a3b2e;
+  font-size: 0.82em;
+  font-style: italic;
+  line-height: 1.4;
+  white-space: normal;
+}
+ 
+/* Shield / heart / pentagon */
+ 
+.npc-card-modern-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 18px;
+  margin-top: 14px;
+}
+ 
+.npc-card-modern-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+ 
+.npc-card-modern-badge-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.npc-card-modern-badge-art svg {
+  display: block;
+  width: 42px;
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(60, 30, 15, 0.3));
+}
+ 
+.npc-card-modern-badge.is-ac .npc-card-modern-badge-art svg {
+  width: 50px;
+}
+ 
+.npc-card-modern-badge-art b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8ecd2;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+ 
+.npc-card-modern-badge.is-ac .npc-card-modern-badge-art b {
+  padding-bottom: 3px;
+  color: var(--brown);
+  font-size: 1.15em;
+}
+ 
+.npc-card-modern-badge em {
+  color: var(--brown);
+  font-family: "Cormorant SC", Georgia, serif;
+  font-size: 0.7em;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+ 
+/* Boxed ability scores */
+ 
+.npc-card-modern-abilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(66px, 1fr));
+  gap: 12px 10px;
+  padding: 20px 24px 8px;
+}
+ 
+.npc-card-modern-ability {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+ 
+.npc-card-modern-ability strong {
+  margin-bottom: 3px;
+  color: var(--brown);
+  font-family: "Cormorant SC", Georgia, serif;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+ 
+.npc-card-modern-ability span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 44px;
+  border: 2.5px solid var(--brown);
+  border-radius: 9px;
+  background: #fbf5e4;
+  color: var(--brown);
+  font-size: 1.2em;
+  font-weight: 700;
+}
+ 
+.npc-card-modern-ability i {
+  position: relative;
+  margin-top: -9px;
+  padding: 1px 10px;
+  border-radius: 999px;
+  background: var(--rose);
+  box-shadow: 0 0 0 2px #f8f1de;
+  color: #f8ecd2;
+  font-size: 0.72em;
+  font-style: normal;
+  font-weight: 700;
+}
+ 
+.npc-card-modern-ability i:empty {
+  display: none;
+}
+ 
+/* Ruled information panel */
+ 
+.npc-card-modern-panel {
+  margin-top: 10px;
+  padding: 12px 24px 24px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 25px,
+    rgba(79, 134, 166, 0.34) 25px 26px
+  );
+  background-origin: content-box;
+}
+ 
+.npc-card-modern-panel ul {
+  list-style: none;
+}
+ 
+.npc-card-modern-panel li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13px;
+  line-height: 26px;
+  overflow-wrap: anywhere;
+}
+ 
+.npc-card-modern-panel li::before {
+  content: "\2022";
+  position: absolute;
+  left: 3px;
+  color: var(--rose);
+  font-weight: 700;
+}
+ 
+.npc-card-modern-panel li strong {
+  margin-right: 5px;
+  color: var(--brown);
+}
+ 
+.npc-card-modern-panel li span {
+  white-space: pre-wrap;
+}
+ 
+.npc-card-modern-panel li span + span {
+  display: block;
+}
+ 
+.npc-card-modern-panel li span.is-quote {
+  font-style: italic;
+}
+ 
+@container npc (max-width: 420px) {
+  .npc-card-modern-head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+ 
+  .npc-card-modern-portrait {
+    width: 150px;
+  }
+ 
+  .npc-card-modern-badges {
+    justify-content: center;
+  }
+}
+ 
+ 
+/* =====================================================
+   GILDED BOOK
+   A two-page spread bound in navy and gold: mottled
+   parchment, the stepped gold frame with hexagon corners,
+   hexagon stat medallions and slanted navy section tabs.
+===================================================== */
+ 
+.npc-card-book {
+  --navy: #141f4f;
+  --navy-ink: #161d44;
+  --gold: #e2b43c;
+ 
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1100px;
+  margin: 6px auto;
+  padding: 16px;
+  border-radius: 3px;
+  background: var(--npc-noise), #f4edd8;
+  box-shadow:
+    0 0 0 7px var(--navy),
+    0 0 0 9px var(--gold),
+    0 18px 36px rgba(0, 0, 0, 0.55);
+}
+ 
+.npc-card-book-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+ 
+/* The gutter where the two pages meet */
+ 
+.npc-card-book-spread::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: 2;
+  width: 46px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(80, 60, 25, 0.2) 40%,
+    rgba(60, 40, 15, 0.34) 50%,
+    rgba(80, 60, 25, 0.2) 60%,
+    transparent
+  );
+  pointer-events: none;
+}
+ 
+.npc-card-book-page {
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 640px;
+  padding: 14px;
+  color: var(--navy-ink);
+  font-family: "Libre Baskerville", Georgia, serif;
+}
+ 
+/* The stepped gold frame, drawn from corner + edge pieces */
+ 
+.npc-card-book-frame {
+  position: absolute;
+  inset: 14px;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E %3Cg fill='none' stroke='%23e2b43c'%3E  %3Cpath stroke-width='1.8' d='M1 64V36L36 1H64'/%3E  %3Cpath stroke-width='1.2' d='M7 64V40L40 7H64'/%3E %3C/g%3E %3Cpolygon points='11,1.5 19.3,6.3 19.3,15.9 11,20.7 2.7,15.9 2.7,6.3' fill='%23e2b43c'/%3E %3Cpolygon points='11,6.2 15.6,14 6.4,14' fill='%23f3ecd6'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg transform='translate(64 0) scale(-1 1)'%3E %3Cg fill='none' stroke='%23e2b43c'%3E  %3Cpath stroke-width='1.8' d='M1 64V36L36 1H64'/%3E  %3Cpath stroke-width='1.2' d='M7 64V40L40 7H64'/%3E %3C/g%3E %3Cpolygon points='11,1.5 19.3,6.3 19.3,15.9 11,20.7 2.7,15.9 2.7,6.3' fill='%23e2b43c'/%3E %3Cpolygon points='11,6.2 15.6,14 6.4,14' fill='%23f3ecd6'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg transform='translate(0 64) scale(1 -1)'%3E %3Cg fill='none' stroke='%23e2b43c'%3E  %3Cpath stroke-width='1.8' d='M1 64V36L36 1H64'/%3E  %3Cpath stroke-width='1.2' d='M7 64V40L40 7H64'/%3E %3C/g%3E %3Cpolygon points='11,1.5 19.3,6.3 19.3,15.9 11,20.7 2.7,15.9 2.7,6.3' fill='%23e2b43c'/%3E %3Cpolygon points='11,6.2 15.6,14 6.4,14' fill='%23f3ecd6'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg transform='translate(64 64) scale(-1 -1)'%3E %3Cg fill='none' stroke='%23e2b43c'%3E  %3Cpath stroke-width='1.8' d='M1 64V36L36 1H64'/%3E  %3Cpath stroke-width='1.2' d='M7 64V40L40 7H64'/%3E %3C/g%3E %3Cpolygon points='11,1.5 19.3,6.3 19.3,15.9 11,20.7 2.7,15.9 2.7,6.3' fill='%23e2b43c'/%3E %3Cpolygon points='11,6.2 15.6,14 6.4,14' fill='%23f3ecd6'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 1H10' stroke='%23e2b43c' stroke-width='1.8'/%3E%3Cpath d='M0 7H10' stroke='%23e2b43c' stroke-width='1.2'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M0 9H10' stroke='%23e2b43c' stroke-width='1.8'/%3E%3Cpath d='M0 3H10' stroke='%23e2b43c' stroke-width='1.2'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M1 0V10' stroke='%23e2b43c' stroke-width='1.8'/%3E%3Cpath d='M7 0V10' stroke='%23e2b43c' stroke-width='1.2'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10' preserveAspectRatio='none'%3E%3Cpath d='M9 0V10' stroke='%23e2b43c' stroke-width='1.8'/%3E%3Cpath d='M3 0V10' stroke='%23e2b43c' stroke-width='1.2'/%3E%3C/svg%3E");
+  background-size:
+    64px 64px, 64px 64px, 64px 64px, 64px 64px,
+    calc(100% - 128px) 10px, calc(100% - 128px) 10px,
+    10px calc(100% - 128px), 10px calc(100% - 128px);
+  background-position:
+    left top, right top, left bottom, right bottom,
+    64px 0, 64px 100%,
+    0 64px, 100% 64px;
+}
+ 
+/* Left page: portrait on an engraved plate */
+ 
+.npc-card-book-left {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 52px 44px;
+}
+ 
+.npc-card-book-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+ 
+.npc-card-player .npc-card-book-portrait img {
+  max-width: 100%;
+  max-height: 540px;
+  border-radius: 3px;
+  background: radial-gradient(circle at 50% 35%, #fbf6e4, #e8dbb2);
+  box-shadow:
+    0 0 0 3px var(--navy),
+    0 0 0 5px var(--gold),
+    0 14px 24px rgba(20, 31, 79, 0.35);
+  object-fit: contain;
+}
+ 
+/* Right page */
+ 
+.npc-card-book-right {
+  padding: 44px 34px 56px;
+}
+ 
+.npc-card-book-title {
+  margin: 0 0 16px;
+  text-align: center;
+}
+ 
+.npc-card-book-title h1 {
+  color: var(--navy-ink);
+  font-family: "Libre Baskerville", Georgia, serif;
+  font-size: 1.05em;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+ 
+.npc-card-book-title p {
+  margin-top: 2px;
+  color: var(--navy-ink);
+  font-size: 0.74em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  white-space: normal;
+}
+ 
+.npc-card-book-title::after {
+  content: "";
+  display: block;
+  width: 62%;
+  height: 1px;
+  margin: 12px auto 0;
+  background: linear-gradient(90deg, transparent, #c79a1d, transparent);
+}
+ 
+/* Hexagon stat medallions */
+ 
+.npc-card-book-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 2px;
+  margin: 0 0 8px;
+}
+ 
+.npc-card-book-hex {
+  --hex: polygon(25% 2%, 75% 2%, 100% 50%, 75% 98%, 25% 98%, 0 50%);
+ 
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 66px;
+  height: 60px;
+  background: var(--gold);
+  clip-path: var(--hex);
+  color: #f6efd6;
+  line-height: 1;
+}
+ 
+.npc-card-book-hex::before {
+  content: "";
+  position: absolute;
+  inset: 2.5px;
+  background: var(--navy);
+  clip-path: var(--hex);
+}
+ 
+.npc-card-book-hex > * {
+  position: relative;
+}
+ 
+.npc-card-book-hex b {
+  color: var(--gold);
+  font-size: 0.56em;
+  letter-spacing: 0.1em;
+}
+ 
+.npc-card-book-hex span {
+  margin: 2px 0 1px;
+  font-size: 1.25em;
+  font-weight: 700;
+}
+ 
+.npc-card-book-hex i {
+  color: #c9d0f2;
+  font-size: 0.58em;
+  font-style: normal;
+}
+ 
+.npc-card-book-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 0 0 22px;
+  color: var(--navy-ink);
+  font-size: 0.76em;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.8;
+  text-transform: uppercase;
+}
+ 
+.npc-card-book-vitals span + span::before {
+  content: "\00B7";
+  margin: 0 10px;
+  color: #c79a1d;
+}
+ 
+/* Navy tab + gold scale strip */
+ 
+.npc-card-book-block {
+  margin: 0 0 14px;
+}
+ 
+.npc-card-book-banner {
+  display: flex;
+  align-items: stretch;
+  height: 28px;
+  margin: 0 0 8px;
+  padding: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cg fill='none' stroke='%23e2b43c' stroke-width='.9'%3E%3Cpath d='M0 8a8 8 0 0 1 16 0M4 8a4 4 0 0 1 8 0'/%3E%3Cpath d='M-8 4a8 8 0 0 1 16 0M-4 4a4 4 0 0 1 8 0M8 4a8 8 0 0 1 16 0M12 4a4 4 0 0 1 8 0'/%3E%3C/g%3E%3C/svg%3E") repeat left top / 16px 8px;
+}
+ 
+.npc-card-book-tag {
+  display: flex;
+  min-width: 42%;
+  max-width: 82%;
+  filter: drop-shadow(3px 0 0 #f4edd8);
+}
+ 
+.npc-card-book-tag > span {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  padding: 0 26px 0 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: var(--navy);
+  font-family: "Libre Baskerville", Georgia, serif;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+  color: #f6efd6;
+  font-size: 0.86em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+ 
+.npc-card-book-text {
+  margin: 0 0 0.6em;
+  color: var(--navy-ink);
+  font-size: 0.86em;
+  line-height: 1.6;
+  text-align: left;
+}
+ 
+.npc-card-book-text:last-child {
+  margin-bottom: 0;
+}
+ 
+.npc-card-book-text.is-quote {
+  font-style: italic;
+}
+ 
+ 
+/* =====================================================
+   RESPONSIVE: classic and book fold to a single column
+===================================================== */
+ 
+@container npc (max-width: 760px) {
+ 
+  .npc-card-classic-frame {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 24px 32px;
+  }
+ 
+  .npc-card-classic-portrait {
+    max-width: 320px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+ 
+  .npc-card-book-spread {
+    grid-template-columns: minmax(0, 1fr);
+  }
+ 
+  .npc-card-book-spread::after {
+    display: none;
+  }
+ 
+  .npc-card-book-page {
+    min-height: auto;
+  }
+ 
+  .npc-card-book-left {
+    padding: 48px 34px;
+  }
+ 
+  .npc-card-book-right {
+    padding: 44px 24px 50px;
+  }
+}
+ 
+ 
+/* =====================================================
+   STAT BLOCK
+   The familiar monster-manual stat block: warm paper with
+   shadowed sides, orange top and bottom bars, tapered red
+   rules, red small-caps name and run-in italic trait titles.
+===================================================== */
+ 
+.npc-card-statblock {
+  --sb-red: #58180d;
+  --sb-orange: #e69a28;
+  --sb-paper: #fdf1dc;
+ 
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  color: #1e1a14;
+  font-family: var(--font-primary, "Signika"), "Noto Sans", sans-serif;
+  filter: drop-shadow(0 6px 14px rgba(70, 50, 20, 0.55));
+}
+ 
+.npc-card-statblock-bar {
+  height: 7px;
+  border: 1px solid #7a4b0c;
+  background: linear-gradient(#eaa636, #c9811a);
+}
+ 
+.npc-card-statblock-body {
+  padding: 14px 20px 16px;
+  border-right: 1px solid #d6c39a;
+  border-left: 1px solid #d6c39a;
+  background: var(--npc-noise), var(--sb-paper);
+}
+ 
+.npc-card-statblock-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+ 
+.npc-card-statblock-id {
+  min-width: 0;
+}
+ 
+.npc-card-statblock-id h1 {
+  color: var(--sb-red);
+  font-family: "Cormorant SC", "Libre Baskerville", Georgia, serif;
+  font-size: 2.1em;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+ 
+.npc-card-statblock-subtitle {
+  margin-top: 4px;
+  font-size: 0.95em;
+  font-style: italic;
+  white-space: normal;
+}
+ 
+.npc-card-statblock-portrait {
+  flex: none;
+  width: 84px;
+  height: 84px;
+  overflow: hidden;
+  border: 3px solid var(--sb-red);
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--sb-paper), 0 0 0 3px #c9a96b;
+}
+ 
+.npc-card-player .npc-card-statblock-portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 20%;
+}
+ 
+.npc-card-statblock-rule {
+  height: 5px;
+  margin: 9px 0;
+  background: var(--sb-red);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+ 
+.npc-card-statblock-props p {
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+ 
+.npc-card-statblock-props strong,
+.npc-card-statblock-abilities b {
+  color: var(--sb-red);
+}
+ 
+.npc-card-statblock-abilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(70px, 1fr));
+  gap: 6px 4px;
+  text-align: center;
+}
+ 
+.npc-card-statblock-abilities b {
+  display: block;
+  font-size: 0.9em;
+  letter-spacing: 0.04em;
+}
+ 
+.npc-card-statblock-abilities span {
+  font-size: 0.95em;
+}
+ 
+.npc-card-statblock-abilities small {
+  font-size: 1em;
+}
+ 
+.npc-card-statblock-trait {
+  margin: 0 0 0.7em;
+  font-size: 0.95em;
+  line-height: 1.55;
+}
+ 
+.npc-card-statblock-trait h2 {
+  display: inline;
+  font-family: inherit;
+  font-size: 1em;
+  font-style: italic;
+  font-weight: 700;
+}
+ 
+.npc-card-statblock-trait h2::after {
+  content: ". ";
+}
+ 
+.npc-card-statblock-trait h2 + p {
+  display: inline;
+}
+ 
+.npc-card-statblock-trait p {
+  margin-top: 0.4em;
+}
+ 
+.npc-card-statblock-trait p.is-quote {
+  font-style: italic;
+}
+ 
+ 
+/* =====================================================
+   DND5E SHEET
+   Built on Foundry's own theme variables and the dnd5e
+   system's blood-red and gold, with Foundry's bundled fonts, so
+   it matches the dnd5e sheet in both light and dark mode.
+===================================================== */
+ 
+.npc-card-sheet {
+  --sheet-accent: var(--dnd5e-color-blood, #8b1c1c);
+  --sheet-gold: var(--dnd5e-color-gold, #b59e54);
+  --sheet-text: var(--color-text-primary, #e8e4da);
+  --sheet-muted: var(--color-text-secondary, #a39e92);
+  --sheet-panel: color-mix(in srgb, var(--sheet-text) 7%, transparent);
+  --sheet-line: color-mix(in srgb, var(--sheet-text) 20%, transparent);
+ 
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--sheet-text);
+  font-family: var(--font-primary, "Signika"), sans-serif;
+}
+ 
+.npc-card-sheet-header {
+  display: grid;
+  grid-template-columns: minmax(0, 160px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: center;
+}
+ 
+.npc-card-sheet-portrait {
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 2px solid var(--sheet-gold);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+ 
+.npc-card-player .npc-card-sheet-portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 20%;
+}
+ 
+.npc-card-sheet-id {
+  min-width: 0;
+}
+ 
+.npc-card-sheet-id h1 {
+  font-family: var(--font-h1, "Modesto Condensed"), "Fjalla One", sans-serif;
+  font-size: 2.9em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+ 
+.npc-card-sheet-id h1::after {
+  content: "";
+  display: block;
+  height: 2px;
+  margin-top: 8px;
+  background: linear-gradient(90deg, var(--sheet-gold), transparent);
+}
+ 
+.npc-card-sheet-subtitle {
+  margin-top: 8px;
+  color: var(--sheet-muted);
+  font-style: italic;
+  white-space: normal;
+}
+ 
+.npc-card-sheet-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 18px;
+  margin-top: 16px;
+}
+ 
+.npc-card-sheet-ac {
+  display: grid;
+  justify-items: center;
+  width: 58px;
+}
+ 
+.npc-card-sheet-ac::before,
+.npc-card-sheet-ac i,
+.npc-card-sheet-ac b {
+  grid-area: 1 / 1;
+  align-self: center;
+}
+ 
+/* a CSS shield (no icon font needed): gold rim, blood-red face */
+ 
+.npc-card-sheet-ac::before {
+  content: "";
+  width: 52px;
+  height: 60px;
+  background: var(--sheet-gold);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+}
+ 
+.npc-card-sheet-ac i {
+  width: 46px;
+  height: 54px;
+  background: var(--sheet-accent);
+  clip-path: polygon(0 0, 100% 0, 100% 62%, 50% 100%, 0 62%);
+  font-size: 0;
+}
+ 
+.npc-card-sheet-ac i::before {
+  content: none;
+}
+ 
+.npc-card-sheet-ac b {
+  z-index: 1;
+  color: #fff;
+  font-size: 1.35em;
+  padding-bottom: 6px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+ 
+.npc-card-sheet-ac span,
+.npc-card-sheet-prof span,
+.npc-card-sheet-hp small {
+  color: var(--sheet-muted);
+  font-size: 0.7em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+ 
+.npc-card-sheet-hp {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+ 
+.npc-card-sheet-hp-bar {
+  position: relative;
+  height: 26px;
+  overflow: hidden;
+  border: 1px solid var(--sheet-line);
+  border-radius: 13px;
+  background: var(--sheet-panel);
+}
+ 
+.npc-card-sheet-hp-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #5e0f12, var(--sheet-accent) 60%, #c4352f);
+}
+ 
+.npc-card-sheet-hp-bar b {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 0.95em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+ 
+.npc-card-sheet-hp small {
+  display: block;
+  margin-top: 3px;
+}
+ 
+.npc-card-sheet-prof {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+ 
+.npc-card-sheet-prof b {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--sheet-gold);
+  border-radius: 50%;
+  background: var(--sheet-panel);
+  font-size: 1.1em;
+}
+ 
+.npc-card-sheet-abilities {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
+  gap: 10px;
+  margin: 22px 0 8px;
+}
+ 
+.npc-card-sheet-ability {
+  position: relative;
+  padding: 8px 4px 20px;
+  border: 1px solid var(--sheet-line);
+  border-top: 3px solid var(--sheet-gold);
+  border-radius: 8px;
+  background: var(--sheet-panel);
+  text-align: center;
+}
+ 
+.npc-card-sheet-ability b {
+  display: block;
+  color: var(--sheet-muted);
+  font-size: 0.72em;
+  letter-spacing: 0.18em;
+}
+ 
+.npc-card-sheet-ability strong {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-h1, "Modesto Condensed"), "Fjalla One", sans-serif;
+  font-size: 2.1em;
+  line-height: 1.1;
+}
+ 
+.npc-card-sheet-ability span {
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  min-width: 34px;
+  padding: 0 10px;
+  transform: translateX(-50%);
+  border: 1px solid #6e5f2f;
+  border-radius: 999px;
+  background: var(--sheet-gold);
+  color: #1a1612;
+  font-size: 0.85em;
+  font-weight: 700;
+  line-height: 1.5;
+}
+ 
+.npc-card-sheet-sections {
+  display: grid;
+  gap: 14px;
+  margin-top: 22px;
+}
+ 
+.npc-card-sheet-section {
+  padding: 14px 18px 16px;
+  border: 1px solid var(--sheet-line);
+  border-radius: 8px;
+  background: var(--sheet-panel);
+}
+ 
+.npc-card-sheet-section h2 {
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--sheet-gold);
+  font-family: var(--font-h1, "Modesto Condensed"), "Fjalla One", sans-serif;
+  font-size: 1.35em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+ 
+.npc-card-sheet-section p {
+  margin-bottom: 0.7em;
+  line-height: 1.6;
+}
+
+.npc-card-sheet-section p:last-child {
+  margin-bottom: 0;
+}
+
+.npc-card-sheet-section p.is-quote {
+  padding-left: 12px;
+  border-left: 3px solid var(--sheet-gold);
+  color: var(--sheet-muted);
+  font-style: italic;
+}
+
+@container npc (max-width: 620px) {
+  .npc-card-sheet-header {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .npc-card-sheet-portrait {
+    width: 160px;
+  }
+
+  .npc-card-sheet-id h1::after {
+    margin-inline: auto;
+    width: 60%;
+    background: linear-gradient(90deg, transparent, var(--sheet-gold), transparent);
+  }
+
+  .npc-card-sheet-vitals {
+    justify-content: center;
+  }
+}
+
+
+/* =====================================================
+   SCROLL
+   An unrolled parchment held between two wooden rollers,
+   with ink-pressed stat circles and red-ink headings.
+===================================================== */
+
+.npc-card-scroll {
+  --ink: #3b2a1a;
+  --ink-red: #6a2314;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.45));
+}
+
+.npc-card-scroll-roller {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 26px;
+  border-radius: 13px;
+  background: linear-gradient(#4a2f16, #9a6d3b 25%, #d6aa6c 48%, #a67a45 70%, #4a2f16);
+  box-shadow: inset 0 -2px 3px rgba(0, 0, 0, 0.35);
+}
+
+.npc-card-scroll-roller::before,
+.npc-card-scroll-roller::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 36px;
+  transform: translateY(-50%);
+  border-radius: 6px;
+  background: linear-gradient(#3d2511, #8a5f31 50%, #3d2511);
+}
+
+.npc-card-scroll-roller::before { left: -10px; }
+.npc-card-scroll-roller::after  { right: -10px; }
+
+.npc-card-scroll-paper {
+  box-sizing: border-box;
+  width: 93%;
+  margin: -6px 0;
+  padding: 40px 42px 44px;
+  background:
+    var(--npc-noise),
+    linear-gradient(90deg, #dec692, #f1e2ba 8%, #f5e9c6 50%, #f1e2ba 92%, #dec692);
+  box-shadow:
+    inset 0 16px 16px -12px rgba(70, 45, 15, 0.55),
+    inset 0 -16px 16px -12px rgba(70, 45, 15, 0.55);
+  color: var(--ink);
+  font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+}
+
+.npc-card-scroll-head {
+  text-align: center;
+}
+
+.npc-card-scroll-portrait {
+  box-sizing: border-box;
+  width: 150px;
+  margin: 0 auto 16px;
+  padding: 5px;
+  border: 3px double #7a5530;
+  border-radius: 50%;
+  background: #d9c598;
+}
+
+.npc-card-player .npc-card-scroll-portrait img {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: none;
+  border-radius: 50%;
+  filter: sepia(0.3) contrast(1.05);
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.npc-card-scroll-head h1 {
+  color: var(--ink-red);
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 2.4em;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.npc-card-scroll-head h1::after {
+  content: "\2766";
+  display: block;
+  margin-top: 4px;
+  color: #8a6a3f;
+  font-size: 0.6em;
+  letter-spacing: 0;
+}
+
+.npc-card-scroll-subtitle {
+  font-size: 1.2em;
+  font-style: italic;
+  white-space: normal;
+}
+
+.npc-card-scroll-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.npc-card-scroll-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 70px;
+  height: 70px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 3px #f1e2ba, inset 0 0 0 4px rgba(59, 42, 26, 0.5);
+  line-height: 1;
+}
+
+.npc-card-scroll-stat b {
+  color: var(--ink-red);
+  font-size: 0.68em;
+  letter-spacing: 0.1em;
+}
+
+.npc-card-scroll-stat span {
+  margin: 2px 0;
+  font-size: 1.5em;
+}
+
+.npc-card-scroll-stat i {
+  font-size: 0.75em;
+  font-style: normal;
+  opacity: 0.8;
+}
+
+.npc-card-scroll-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 18px;
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 1.1em;
+  letter-spacing: 0.06em;
+}
+
+.npc-card-scroll-vitals span + span::before {
+  content: "\2726";
+  margin: 0 12px;
+  color: var(--ink-red);
+}
+
+.npc-card-scroll-section {
+  margin-top: 26px;
+}
+
+.npc-card-scroll-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  color: var(--ink-red);
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 1.3em;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+}
+
+.npc-card-scroll-section h2::before,
+.npc-card-scroll-section h2::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(106, 35, 20, 0.55));
+}
+
+.npc-card-scroll-section h2::after {
+  transform: scaleX(-1);
+}
+
+.npc-card-scroll-section p {
+  margin-bottom: 0.7em;
+  font-size: 1.18em;
+  line-height: 1.5;
+  text-align: justify;
+}
+
+.npc-card-scroll-section p:last-child {
+  margin-bottom: 0;
+}
+
+.npc-card-scroll-section p.is-quote {
+  padding-left: 14px;
+  border-left: 2px solid rgba(106, 35, 20, 0.55);
+  font-style: italic;
+}
+
+@container npc (max-width: 480px) {
+  .npc-card-scroll-paper {
+    padding: 32px 22px 36px;
+  }
+}
+
+
+/* =====================================================
+   STONE TABLET
+   A carved stele with an arched top: weathered grey stone,
+   an engraved border, chiselled gold-lit lettering and
+   recessed stat plaques.
+===================================================== */
+
+.npc-card-tablet {
+  --gold: #ecd9a4;
+  --stone-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.npc-card-tablet-slab {
+  position: relative;
+  box-sizing: border-box;
+  padding: 58px 46px 46px;
+  border-radius: 170px 170px 10px 10px / 130px 130px 10px 10px;
+  background:
+    var(--stone-noise),
+    radial-gradient(ellipse at 30% 0%, rgba(255, 255, 255, 0.12), transparent 60%),
+    linear-gradient(160deg, #7b776e, #55524b 45%, #6c685f 70%, #4a4741);
+  box-shadow:
+    0 18px 34px rgba(0, 0, 0, 0.6),
+    inset 0 2px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -5px 12px rgba(0, 0, 0, 0.45);
+  color: #e4ddcc;
+  font-family: "EB Garamond", Georgia, serif;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.12), 0 -1px 0 rgba(0, 0, 0, 0.6);
+}
+
+/* engraved border line */
+
+.npc-card-tablet-slab::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px solid rgba(0, 0, 0, 0.35);
+  border-radius: 156px 156px 6px 6px / 116px 116px 6px 6px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+
+.npc-card-tablet-head {
+  text-align: center;
+}
+
+.npc-card-tablet-head h1 {
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 2.1em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-shadow:
+    0 -1px 0 rgba(0, 0, 0, 0.85),
+    0 1px 0 rgba(255, 235, 170, 0.25),
+    0 0 14px rgba(230, 200, 120, 0.28);
+  text-transform: uppercase;
+}
+
+.npc-card-tablet-head p {
+  margin-top: 6px;
+  color: #d3cab4;
+  font-size: 1.2em;
+  font-style: italic;
+  white-space: normal;
+}
+
+.npc-card-tablet-portrait {
+  position: relative;
+  box-sizing: border-box;
+  width: 62%;
+  max-width: 280px;
+  aspect-ratio: 4 / 5;
+  margin: 22px auto;
+  overflow: hidden;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 2px rgba(0, 0, 0, 0.5),
+    0 0 0 7px rgba(0, 0, 0, 0.16),
+    0 0 0 8px rgba(255, 255, 255, 0.16),
+    0 10px 18px rgba(0, 0, 0, 0.5);
+}
+
+.npc-card-tablet-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+
+.npc-card-player .npc-card-tablet-portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  filter: grayscale(0.7) sepia(0.3) contrast(1.1);
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.npc-card-tablet-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+  gap: 10px;
+}
+
+.npc-card-tablet-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 4px 9px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.2);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.6), 0 1px 0 rgba(255, 255, 255, 0.15);
+  line-height: 1.1;
+}
+
+.npc-card-tablet-stat b {
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.72em;
+  letter-spacing: 0.16em;
+}
+
+.npc-card-tablet-stat span {
+  margin: 3px 0 2px;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.6em;
+  font-weight: 700;
+}
+
+.npc-card-tablet-stat i {
+  color: #cfc6b0;
+  font-size: 0.95em;
+  font-style: normal;
+}
+
+.npc-card-tablet-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 16px;
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.95em;
+  letter-spacing: 0.12em;
+}
+
+.npc-card-tablet-vitals span + span::before {
+  content: "\25C6";
+  margin: 0 12px;
+  font-size: 0.6em;
+  vertical-align: middle;
+}
+
+.npc-card-tablet-section {
+  margin-top: 26px;
+}
+
+.npc-card-tablet-section h2 {
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.16);
+  color: var(--gold);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.npc-card-tablet-section p {
+  margin-bottom: 0.7em;
+  font-size: 1.15em;
+  line-height: 1.5;
+}
+
+.npc-card-tablet-section p:last-child {
+  margin-bottom: 0;
+}
+
+.npc-card-tablet-section p.is-quote {
+  padding-left: 14px;
+  border-left: 2px solid rgba(0, 0, 0, 0.5);
+  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.14);
+  font-style: italic;
+}
+
+@container npc (max-width: 520px) {
+  .npc-card-tablet-slab {
+    padding: 50px 28px 36px;
+  }
+}
+
+
+/* =====================================================
+   GUILD CARD
+   A compact registry card: a dark leather header with a
+   brass-framed portrait, a stat strip, and a parchment
+   notes area, all inside a riveted brass border.
+===================================================== */
+
+.npc-card-guild {
+  --brass: #c9a24b;
+  --brass-dark: #7f6224;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.npc-card-guild-card {
+  position: relative;
+  overflow: hidden;
+  border: 7px solid #b58f3a;
+  border-radius: 14px;
+  background: #efe2c0;
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.55),
+    0 0 0 1px #5e4414,
+    inset 0 0 0 1px #5e4414;
+}
+
+/* rivets in the four corners */
+
+.npc-card-guild-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    radial-gradient(circle at 11px 11px, #f6e4aa 0 3px, #8a6a25 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 11px) 11px, #f6e4aa 0 3px, #8a6a25 4px, transparent 5px),
+    radial-gradient(circle at 11px calc(100% - 11px), #f6e4aa 0 3px, #8a6a25 4px, transparent 5px),
+    radial-gradient(circle at calc(100% - 11px) calc(100% - 11px), #f6e4aa 0 3px, #8a6a25 4px, transparent 5px);
+  pointer-events: none;
+}
+
+.npc-card-guild-top {
+  display: grid;
+  grid-template-columns: minmax(0, 130px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 24px 26px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 5px),
+    linear-gradient(160deg, #3d2c1f, #241810);
+  color: #f0e3c2;
+}
+
+.npc-card-guild-portrait {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 3px solid var(--brass);
+  border-radius: 6px;
+  box-shadow: 0 0 0 2px #1a110a, 0 6px 12px rgba(0, 0, 0, 0.55);
+}
+
+.npc-card-player .npc-card-guild-portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.npc-card-guild-id {
+  min-width: 0;
+}
+
+.npc-card-guild-label {
+  color: var(--brass);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.7em;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+}
+
+.npc-card-guild-id h1 {
+  margin-top: 2px;
+  color: #f4e4b4;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 1.9em;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.npc-card-guild-subtitle {
+  margin-top: 4px;
+  color: #d9c9a0;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 1.15em;
+  font-style: italic;
+  white-space: normal;
+}
+
+.npc-card-guild-vitals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 12px;
+}
+
+.npc-card-guild-vitals span {
+  padding: 2px 10px;
+  border: 1px solid rgba(201, 162, 75, 0.6);
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.28);
+  font-size: 0.9em;
+}
+
+.npc-card-guild-vitals b {
+  margin-right: 4px;
+  color: var(--brass);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.78em;
+  letter-spacing: 0.1em;
+}
+
+.npc-card-guild-stats {
+  display: flex;
+  border-top: 2px solid var(--brass-dark);
+  border-bottom: 2px solid var(--brass-dark);
+  background: #1b120b;
+  color: #f0e3c2;
+}
+
+.npc-card-guild-stat {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 9px 2px 8px;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.npc-card-guild-stat + .npc-card-guild-stat {
+  border-left: 1px solid rgba(201, 162, 75, 0.25);
+}
+
+.npc-card-guild-stat b {
+  display: block;
+  color: var(--brass);
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.68em;
+  letter-spacing: 0.14em;
+}
+
+.npc-card-guild-stat span {
+  display: block;
+  font-size: 1.45em;
+  font-weight: 700;
+}
+
+.npc-card-guild-stat i {
+  display: block;
+  color: #bfae82;
+  font-size: 0.82em;
+  font-style: normal;
+}
+
+.npc-card-guild-notes {
+  padding: 18px 26px 24px;
+  background: var(--npc-noise), #efe2c0;
+  color: #33261a;
+  font-family: "EB Garamond", Georgia, serif;
+}
+
+.npc-card-guild-section {
+  margin-bottom: 16px;
+}
+
+.npc-card-guild-section:last-child {
+  margin-bottom: 0;
+}
+
+.npc-card-guild-section h2 {
+  margin-bottom: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(122, 36, 24, 0.4);
+  color: #7a2418;
+  font-family: "Cinzel", Georgia, serif;
+  font-size: 0.85em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.npc-card-guild-section p {
+  margin-bottom: 0.6em;
+  font-size: 1.1em;
+  line-height: 1.5;
+}
+
+.npc-card-guild-section p:last-child {
+  margin-bottom: 0;
+}
+
+.npc-card-guild-section p.is-quote {
+  padding-left: 12px;
+  border-left: 3px solid rgba(122, 36, 24, 0.5);
+  font-style: italic;
+}
+
+@container npc (max-width: 480px) {
+  .npc-card-guild-top {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .npc-card-guild-portrait {
+    width: 130px;
+  }
+
+  .npc-card-guild-vitals {
+    justify-content: center;
+  }
+}
+
+
+/* =====================================================
+   SECRET DOSSIER
+   An informant's file in a dark leather folio: aged
+   parchment with burnt edges, a charcoal sketch pinned to
+   the page, a red wax seal and dotted-leader stat lines.
+===================================================== */
+
+.npc-card-dossier {
+  --ink: #3a2a18;
+  --wax: #a32a22;
+  --ink-red: #7a2418;
+
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: 34px;
+  font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+}
+
+.npc-card-dossier-tab {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  width: 210px;
+  height: 36px;
+  border: 1px solid #2a1b10;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  background: linear-gradient(#5f4029, #46301f);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: #e8cf8a;
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 0.95em;
+  letter-spacing: 0.2em;
+  line-height: 36px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.npc-card-dossier-folder {
+  padding: 18px;
+  border-radius: 0 10px 10px 10px;
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px),
+    linear-gradient(160deg, #5f4029, #3e2a1b);
+  box-shadow:
+    0 14px 30px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px #2a1b10,
+    inset 0 0 0 5px rgba(201, 162, 75, 0.35);
+}
+
+.npc-card-dossier-sheet {
+  position: relative;
+  padding: 30px 34px 36px;
+  background: var(--npc-noise), linear-gradient(170deg, #f0e0b6, #e1cc99);
+  box-shadow:
+    0 3px 8px rgba(0, 0, 0, 0.5),
+    inset 0 0 56px rgba(120, 80, 25, 0.32);
+  color: var(--ink);
+}
+
+/* Wax seal */
+
+.npc-card-dossier-seal {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 78px;
+  height: 78px;
+  transform: rotate(-8deg);
+  border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+  background: radial-gradient(circle at 35% 30%, #cf4a3f, #a32a22 55%, #6a1612);
+  box-shadow:
+    inset 0 0 0 4px rgba(255, 255, 255, 0.1),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.4),
+    0 3px 6px rgba(40, 10, 5, 0.5);
+}
+
+.npc-card-dossier-seal::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid rgba(255, 220, 190, 0.4);
+  border-radius: 50%;
+}
+
+.npc-card-dossier-seal span {
+  color: rgba(255, 226, 200, 0.92);
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 0.8em;
+  letter-spacing: 0.14em;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.45);
+  text-transform: uppercase;
+}
+
+.npc-card-dossier-head {
+  display: grid;
+  grid-template-columns: minmax(0, 190px) minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+/* Sketch pinned to the page */
+
+.npc-card-dossier-photo {
+  position: relative;
+  padding: 9px;
+  border: 1px solid rgba(90, 60, 30, 0.4);
+  background: #f2e6c6;
+  box-shadow: 0 6px 14px rgba(60, 35, 10, 0.4);
+  transform: rotate(-2.5deg);
+}
+
+.npc-card-player .npc-card-dossier-photo img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  max-width: none;
+  filter: grayscale(1) sepia(0.55) contrast(1.15);
+  mix-blend-mode: multiply;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.npc-card-dossier-pin {
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f6e19a, #b0862c 55%, #6b4f17);
+  box-shadow: 0 3px 4px rgba(0, 0, 0, 0.5);
+}
+
+.npc-card-dossier-label {
+  color: #8a7350;
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 0.85em;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.npc-card-dossier-subject {
+  min-width: 0;
+  padding-top: 8px;
+}
+
+.npc-card-dossier-subject h1 {
+  margin-right: 66px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 4px double var(--ink);
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 2.2em;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.npc-card-dossier-aka {
+  margin-bottom: 14px;
+  color: #5d4a32;
+  font-size: 1.2em;
+  font-style: italic;
+  white-space: normal;
+}
+
+/* dotted-leader lines */
+
+.npc-card-dossier-vitals > div,
+.npc-card-dossier-stats > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 1.15em;
+  line-height: 1.6;
+}
+
+.npc-card-dossier-vitals dt,
+.npc-card-dossier-stats dt {
+  display: flex;
+  flex: 1;
+  align-items: flex-end;
+  gap: 6px;
+}
+
+.npc-card-dossier-vitals dt::after,
+.npc-card-dossier-stats dt::after {
+  content: "";
+  flex: 1;
+  margin-bottom: 0.4em;
+  border-bottom: 2px dotted #9b8660;
+}
+
+.npc-card-dossier-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0 34px;
+  margin: 26px 0 8px;
+}
+
+.npc-card-dossier-stats::before {
+  content: "Known attributes";
+  grid-column: 1 / -1;
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--ink);
+  color: #8a7350;
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 0.85em;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.npc-card-dossier-stats small {
+  color: #6d5b43;
+  font-size: 0.85em;
+}
+
+.npc-card-dossier-section {
+  margin-top: 26px;
+}
+
+.npc-card-dossier-section h2 {
+  margin-bottom: 8px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid rgba(122, 36, 24, 0.45);
+  color: var(--ink-red);
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 1.25em;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+}
+
+.npc-card-dossier-section p {
+  margin-bottom: 0.7em;
+  font-size: 1.15em;
+  line-height: 1.55;
+}
+
+.npc-card-dossier-section p:last-child {
+  margin-bottom: 0;
+}
+
+.npc-card-dossier-section p.is-quote {
+  padding-left: 14px;
+  border-left: 3px solid var(--wax);
+  font-style: italic;
+}
+
+@container npc (max-width: 560px) {
+  .npc-card-dossier-head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+  }
+
+  .npc-card-dossier-photo {
+    width: 190px;
+  }
+
+  .npc-card-dossier-subject {
+    width: 100%;
+  }
+
+  .npc-card-dossier-seal {
+    top: 12px;
+    right: 12px;
+    width: 62px;
+    height: 62px;
+  }
+}
+
+
+/* =====================================================
+   WANTED
+   A weathered reward poster: torn edges, burnt corners,
+   a black slab headline, a sepia mugshot with a halftone
+   overlay and centred type.
+===================================================== */
+
+.npc-card-wanted {
+  --ink: #2a1608;
+
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  filter: drop-shadow(0 16px 22px rgba(0, 0, 0, 0.6));
+}
+
+.npc-card-wanted-paper {
+  box-sizing: border-box;
+  padding: 36px 34px 44px;
+  background: var(--npc-noise), linear-gradient(165deg, #ead5a2, #d8bb7e);
+  box-shadow:
+    inset 0 0 70px rgba(110, 60, 10, 0.55),
+    inset 0 0 14px rgba(80, 40, 5, 0.55);
+  clip-path: polygon(0.0% 0.32%, 3.85% 0.39%, 7.69% 0.65%, 11.54% 0.33%, 15.38% 0.36%, 19.23% 0.41%, 23.08% 0.13%, 26.92% 0.36%, 30.77% 0.44%, 34.62% 0.56%, 38.46% 0.07%, 42.31% 0.21%, 46.15% 0.06%, 50.0% 0.57%, 53.85% 0.49%, 57.69% 0.03%, 61.54% 0.69%, 65.38% 0.68%, 69.23% 0.46%, 73.08% 0.43%, 76.92% 0.11%, 80.77% 0.01%, 84.62% 0.37%, 88.46% 0.04%, 92.31% 0.13%, 96.15% 0.17%, 100.0% 0.02%, 99.68% 5.88%, 99.69% 11.76%, 99.41% 17.65%, 99.64% 23.53%, 99.55% 29.41%, 99.65% 35.29%, 99.54% 41.18%, 99.68% 47.06%, 99.81% 52.94%, 99.3% 58.82%, 99.3% 64.71%, 99.41% 70.59%, 99.5% 76.47%, 99.78% 82.35%, 99.84% 88.24%, 99.8% 94.12%, 99.95% 100.0%, 100.0% 99.31%, 96.15% 99.64%, 92.31% 99.24%, 88.46% 99.65%, 84.62% 99.14%, 80.77% 99.24%, 76.92% 100.0%, 73.08% 99.81%, 69.23% 99.18%, 65.38% 99.58%, 61.54% 99.12%, 57.69% 99.64%, 53.85% 99.93%, 50.0% 99.43%, 46.15% 99.3%, 42.31% 99.76%, 38.46% 99.92%, 34.62% 99.7%, 30.77% 99.13%, 26.92% 99.32%, 23.08% 99.89%, 19.23% 99.78%, 15.38% 99.91%, 11.54% 99.95%, 7.69% 99.28%, 3.85% 99.84%, 0.0% 99.5%, 0.31% 94.12%, 0.13% 88.24%, 0.51% 82.35%, 0.09% 76.47%, 0.45% 70.59%, 0.08% 64.71%, 0.29% 58.82%, 0.15% 52.94%, 0.19% 47.06%, 0.68% 41.18%, 0.56% 35.29%, 0.21% 29.41%, 0.62% 23.53%, 0.15% 17.65%, 0.28% 11.76%, 0.6% 5.88%);
+  color: var(--ink);
+  font-family: "IM Fell English", "EB Garamond", Georgia, serif;
+}
+
+.npc-card-wanted-head {
+  text-align: center;
+}
+
+.npc-card-wanted-stars {
+  margin-bottom: 4px;
+  font-size: 1em;
+  letter-spacing: 0.4em;
+}
+
+.npc-card-wanted-title {
+  padding: 6px 0 2px;
+  border-top: 4px solid var(--ink);
+  border-bottom: 4px solid var(--ink);
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(3.4em, 17vw, 5.4em);
+  font-size: clamp(3.4em, 17cqi, 5.4em);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.npc-card-wanted-photo {
+  position: relative;
+  box-sizing: border-box;
+  width: 74%;
+  margin: 22px auto 0;
+  padding: 8px;
+  border: 4px solid var(--ink);
+  background: #c9ab6e;
+}
+
+.npc-card-player .npc-card-wanted-photo img {
+  width: 100%;
+  aspect-ratio: 1;
+  max-width: none;
+  filter: sepia(0.8) contrast(1.15) saturate(0.85);
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+/* halftone dots over the photo */
+
+.npc-card-wanted-photo::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  background: radial-gradient(rgba(42, 22, 8, 0.28) 1px, transparent 1.4px) 0 0 / 4px 4px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+ 
+.npc-card-wanted-name {
+  margin-top: 20px;
+  text-align: center;
+}
+ 
+.npc-card-wanted-name h2 {
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 2.4em;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+ 
+.npc-card-wanted-name p {
+  margin-top: 4px;
+  font-size: 1.25em;
+  font-style: italic;
+  white-space: normal;
+}
+ 
+.npc-card-wanted-description {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 6px;
+  margin-top: 22px;
+  padding: 10px 0 12px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  text-align: center;
+}
+ 
+.npc-card-wanted-description::before {
+  content: "Description";
+  grid-column: 1 / -1;
+  font-family: "IM Fell English SC", Georgia, serif;
+  font-size: 0.9em;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+}
+ 
+.npc-card-wanted-description b {
+  display: block;
+  font-family: "IM Fell English SC", Georgia, serif;
+  font-size: 0.85em;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  opacity: 0.8;
+}
+ 
+.npc-card-wanted-description span {
+  font-size: 1.4em;
+  line-height: 1.1;
+}
+ 
+.npc-card-wanted-description small {
+  font-size: 0.65em;
+  opacity: 0.75;
+}
+ 
+.npc-card-wanted-sections {
+  margin-top: 24px;
+}
+ 
+.npc-card-wanted-section {
+  margin-bottom: 20px;
+  text-align: center;
+}
+ 
+.npc-card-wanted-section:last-child {
+  margin-bottom: 0;
+}
+ 
+.npc-card-wanted-section h3 {
+  margin-bottom: 6px;
+  font-family: "IM Fell English SC", "IM Fell English", Georgia, serif;
+  font-size: 1.2em;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+ 
+.npc-card-wanted-section h3::before { content: "\2756\00A0\00A0"; }
+.npc-card-wanted-section h3::after  { content: "\00A0\00A0\2756"; }
+ 
+.npc-card-wanted-section p {
+  margin-bottom: 0.6em;
+  font-size: 1.2em;
+  line-height: 1.45;
+}
+ 
+.npc-card-wanted-section p:last-child {
+  margin-bottom: 0;
+}
+ 
+.npc-card-wanted-section p.is-quote {
+  font-style: italic;
+}
+ 

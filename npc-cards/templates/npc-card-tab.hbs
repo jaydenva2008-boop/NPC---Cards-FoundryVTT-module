@@ -1,0 +1,42 @@
+<section
+  class="tab npc-card-tab {{tabs.primary.npcCard.cssClass}}"
+  data-tab="npcCard"
+  data-group="primary"
+>
+ 
+  <div class="npc-card-editor-launcher">
+ 
+    {{#if isGM}}
+ 
+      <div class="npc-card-launcher-content">
+ 
+        <i class="fa-solid fa-id-card npc-card-launcher-icon" inert></i>
+ 
+        <h2>NPC Card</h2>
+ 
+        <p class="hint">
+          Create and customize the card your players will see.
+        </p>
+ 
+        <div class="npc-card-launcher-buttons">
+ 
+          <button type="button" class="gold-button" data-action="openCardEditor">
+            <i class="fa-solid fa-pen" inert></i>
+            <span>Open Card Editor</span>
+          </button>
+ 
+          <button type="button" class="gold-button" data-action="openCardPreview">
+            <i class="fa-solid fa-eye" inert></i>
+            <span>Preview Card</span>
+          </button>
+ 
+        </div>
+ 
+      </div>
+ 
+    {{/if}}
+ 
+  </div>
+ 
+</section>
+ 

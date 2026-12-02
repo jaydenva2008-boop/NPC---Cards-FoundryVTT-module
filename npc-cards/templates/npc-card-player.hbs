@@ -1,0 +1,701 @@
+<article class="npc-card-player" data-design="{{design}}">
+ 
+  {{#if isClassic}}
+ 
+    <!-- CLASSIC: manuscript page with a red-rule stat strip -->
+ 
+    <main class="npc-card-classic">
+ 
+      <div class="npc-card-classic-frame">
+ 
+        <aside class="npc-card-classic-left">
+ 
+          <figure class="npc-card-classic-portrait">
+            <img src="{{portrait}}" alt="{{actorName}}">
+          </figure>
+ 
+          {{#each classicLeftSections as |section|}}
+            <section class="npc-card-classic-section">
+              <h2>{{section.title}}</h2>
+              {{#each section.paragraphs as |para|}}
+                <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+              {{/each}}
+            </section>
+          {{/each}}
+ 
+        </aside>
+ 
+        <section class="npc-card-classic-right">
+ 
+          <header class="npc-card-classic-heading">
+            <h1>{{actorName}}</h1>
+ 
+            {{#if subtitle}}
+              <p class="npc-card-classic-subtitle">{{subtitle}}</p>
+            {{/if}}
+          </header>
+ 
+          {{#if showAnyStat}}
+            <div class="npc-card-classic-statblock">
+ 
+              {{#if stats.length}}
+                <div class="npc-card-classic-abilities">
+                  {{#each stats as |stat|}}
+                    <div>
+                      <b>{{stat.label}}</b>
+                      <span>{{stat.value}}</span>
+                      <i>{{stat.mod}}</i>
+                    </div>
+                  {{/each}}
+                </div>
+              {{/if}}
+ 
+              <ul class="npc-card-classic-vitals">
+                {{#if showAC}}
+                  <li><strong>Armor Class</strong> <span>{{armorClass}}</span></li>
+                {{/if}}
+                {{#if showHP}}
+                  <li><strong>Hit Points</strong> <span>{{hitPoints}} / {{maxHitPoints}}</span></li>
+                {{/if}}
+                {{#if showProf}}
+                  <li><strong>Proficiency</strong> <span>{{proficiency}}</span></li>
+                {{/if}}
+              </ul>
+ 
+            </div>
+          {{/if}}
+ 
+          {{#each classicRightSections as |section|}}
+            <section class="npc-card-classic-section">
+              <h2>{{section.title}}</h2>
+              {{#each section.paragraphs as |para|}}
+                <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+              {{/each}}
+            </section>
+          {{/each}}
+ 
+        </section>
+ 
+      </div>
+ 
+    </main>
+ 
+ 
+  {{else if isStatblock}}
+ 
+    <!-- STAT BLOCK: the familiar monster-manual stat block -->
+ 
+    <main class="npc-card-statblock">
+ 
+      <div class="npc-card-statblock-bar"></div>
+ 
+      <div class="npc-card-statblock-body">
+ 
+        <header class="npc-card-statblock-head">
+ 
+          <div class="npc-card-statblock-id">
+            <h1>{{actorName}}</h1>
+ 
+            {{#if subtitle}}
+              <p class="npc-card-statblock-subtitle">{{subtitle}}</p>
+            {{/if}}
+          </div>
+ 
+          <figure class="npc-card-statblock-portrait">
+            <img src="{{portrait}}" alt="{{actorName}}">
+          </figure>
+ 
+        </header>
+ 
+        <div class="npc-card-statblock-rule"></div>
+ 
+        {{#if showAnyBadge}}
+          <div class="npc-card-statblock-props">
+            {{#if showAC}}<p><strong>Armor Class</strong> {{armorClass}}</p>{{/if}}
+            {{#if showHP}}<p><strong>Hit Points</strong> {{hitPoints}} / {{maxHitPoints}}</p>{{/if}}
+            {{#if showProf}}<p><strong>Proficiency Bonus</strong> {{proficiency}}</p>{{/if}}
+          </div>
+        {{/if}}
+ 
+        {{#if stats.length}}
+          <div class="npc-card-statblock-rule"></div>
+ 
+          <div class="npc-card-statblock-abilities">
+            {{#each stats as |stat|}}
+              <div>
+                <b>{{stat.label}}</b>
+                <span>{{stat.value}} <small>({{stat.mod}})</small></span>
+              </div>
+            {{/each}}
+          </div>
+        {{/if}}
+ 
+        {{#if hasSections}}
+          <div class="npc-card-statblock-rule"></div>
+        {{/if}}
+ 
+        {{#each sections as |section|}}
+          <div class="npc-card-statblock-trait">
+            <h2>{{section.title}}</h2>
+            {{#each section.paragraphs as |para|}}
+              <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+            {{/each}}
+          </div>
+        {{/each}}
+ 
+      </div>
+ 
+      <div class="npc-card-statblock-bar"></div>
+ 
+    </main>
+ 
+ 
+  {{else if isSheet}}
+ 
+    <!-- DND5E SHEET: follows Foundry's theme and the dnd5e sheet look -->
+ 
+    <main class="npc-card-sheet">
+ 
+      <header class="npc-card-sheet-header">
+ 
+        <figure class="npc-card-sheet-portrait">
+          <img src="{{portrait}}" alt="{{actorName}}">
+        </figure>
+ 
+        <div class="npc-card-sheet-id">
+ 
+          <h1>{{actorName}}</h1>
+ 
+          {{#if subtitle}}
+            <p class="npc-card-sheet-subtitle">{{subtitle}}</p>
+          {{/if}}
+ 
+          {{#if showAnyBadge}}
+            <div class="npc-card-sheet-vitals">
+ 
+              {{#if showAC}}
+                <div class="npc-card-sheet-ac">
+                  <i class="fa-solid fa-shield" inert></i>
+                  <b>{{armorClass}}</b>
+                  <span>AC</span>
+                </div>
+              {{/if}}
+ 
+              {{#if showHP}}
+                <div class="npc-card-sheet-hp">
+                  <div class="npc-card-sheet-hp-bar">
+                    <span style="width: {{hpPercent}}%"></span>
+                    <b>{{hitPoints}} / {{maxHitPoints}}</b>
+                  </div>
+                  <small>Hit Points</small>
+                </div>
+              {{/if}}
+ 
+              {{#if showProf}}
+                <div class="npc-card-sheet-prof">
+                  <b>{{proficiency}}</b>
+                  <span>Prof.</span>
+                </div>
+              {{/if}}
+ 
+            </div>
+          {{/if}}
+ 
+        </div>
+ 
+      </header>
+ 
+      {{#if stats.length}}
+        <div class="npc-card-sheet-abilities">
+          {{#each stats as |stat|}}
+            <div class="npc-card-sheet-ability">
+              <b>{{stat.label}}</b>
+              <strong>{{stat.mod}}</strong>
+              <span>{{stat.value}}</span>
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+ 
+      <div class="npc-card-sheet-sections">
+        {{#each sections as |section|}}
+          <section class="npc-card-sheet-section">
+            <h2>{{section.title}}</h2>
+            {{#each section.paragraphs as |para|}}
+              <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+            {{/each}}
+          </section>
+        {{/each}}
+      </div>
+ 
+    </main>
+ 
+ 
+  {{else if isModern}}
+ 
+    <!-- INDEX CARD: lined card with badges and a portrait ring -->
+ 
+    <main class="npc-card-modern">
+ 
+      <header class="npc-card-modern-head">
+ 
+        <div class="npc-card-modern-portrait">
+          <img src="{{portrait}}" alt="{{actorName}}">
+        </div>
+ 
+        <div class="npc-card-modern-id">
+ 
+          <h1 class="npc-card-modern-name">{{actorName}}</h1>
+ 
+          {{#if subtitle}}
+            <p class="npc-card-modern-subtitle">{{subtitle}}</p>
+          {{/if}}
+ 
+          {{#if showAnyBadge}}
+            <div class="npc-card-modern-badges">
+ 
+              {{#if showAC}}
+                <div class="npc-card-modern-badge is-ac">
+                  <span class="npc-card-modern-badge-art">
+                    <svg viewBox="0 0 48 56" aria-hidden="true">
+                      <path d="M24 2 L44 8 V28 C44 40 35 49 24 54 C13 49 4 40 4 28 V8 Z" fill="#f7efdc" stroke="#6b3a2c" stroke-width="3"/>
+                      <path d="M24 7 L39.5 11.5 V28 C39.5 37.5 32.5 44.5 24 48.5 C15.5 44.5 8.5 37.5 8.5 28 V11.5 Z" fill="none" stroke="#6b3a2c" stroke-width="1"/>
+                    </svg>
+                    <b>{{armorClass}}</b>
+                  </span>
+                  <em>Armor</em>
+                </div>
+              {{/if}}
+ 
+              {{#if showHP}}
+                <div class="npc-card-modern-badge is-hp">
+                  <span class="npc-card-modern-badge-art">
+                    <svg viewBox="0 0 44 40" aria-hidden="true">
+                      <path d="M22 38 C8 27 2 20 2 12.5 C2 6.5 6.5 2 12 2 C16.5 2 20 4.5 22 8 C24 4.5 27.5 2 32 2 C37.5 2 42 6.5 42 12.5 C42 20 36 27 22 38 Z" fill="#7a2f33" stroke="#4d1c1f" stroke-width="2"/>
+                    </svg>
+                    <b>{{hitPoints}}</b>
+                  </span>
+                  <em>HP / {{maxHitPoints}}</em>
+                </div>
+              {{/if}}
+ 
+              {{#if showProf}}
+                <div class="npc-card-modern-badge is-prof">
+                  <span class="npc-card-modern-badge-art">
+                    <svg viewBox="0 0 44 44" aria-hidden="true">
+                      <polygon points="22,3 41,17 34,40 10,40 3,17" fill="#7a2f33" stroke="#4d1c1f" stroke-width="2"/>
+                    </svg>
+                    <b>{{proficiency}}</b>
+                  </span>
+                  <em>Prof.</em>
+                </div>
+              {{/if}}
+ 
+            </div>
+          {{/if}}
+ 
+        </div>
+ 
+      </header>
+ 
+      {{#if stats.length}}
+        <div class="npc-card-modern-abilities">
+          {{#each stats as |stat|}}
+            <div class="npc-card-modern-ability">
+              <strong>{{stat.label}}</strong>
+              <span>{{stat.value}}</span>
+              <i>{{stat.mod}}</i>
+            </div>
+          {{/each}}
+        </div>
+      {{/if}}
+ 
+      <section class="npc-card-modern-panel">
+        <ul>
+          {{#each modernSections as |section|}}
+            <li>
+              <strong>{{section.title}}.</strong>
+              {{#each section.paragraphs as |para|}}
+                <span class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</span>
+              {{/each}}
+            </li>
+          {{else}}
+            <li><span>No information available.</span></li>
+          {{/each}}
+        </ul>
+      </section>
+ 
+    </main>
+ 
+ 
+  {{else if isBook}}
+ 
+    <!-- GILDED BOOK: two-page spread, navy tabs, hex stats -->
+ 
+    <main class="npc-card-book">
+ 
+      <div class="npc-card-book-spread">
+ 
+        <section class="npc-card-book-page npc-card-book-left">
+ 
+          <i class="npc-card-book-frame"></i>
+ 
+          <div class="npc-card-book-portrait">
+            <img src="{{portrait}}" alt="{{actorName}}">
+          </div>
+ 
+        </section>
+ 
+        <section class="npc-card-book-page npc-card-book-right">
+ 
+          <i class="npc-card-book-frame"></i>
+ 
+          <header class="npc-card-book-title">
+            <h1>{{actorName}}</h1>
+ 
+            {{#if subtitle}}
+              <p>{{subtitle}}</p>
+            {{/if}}
+          </header>
+ 
+          {{#if showAnyStat}}
+            <div class="npc-card-book-stats">
+ 
+              {{#each stats as |stat|}}
+                <div class="npc-card-book-hex">
+                  <b>{{stat.label}}</b>
+                  <span>{{stat.value}}</span>
+                  <i>{{stat.mod}}</i>
+                </div>
+              {{/each}}
+ 
+            </div>
+ 
+            <p class="npc-card-book-vitals">
+              {{#if showAC}}<span>AC {{armorClass}}</span>{{/if}}
+              {{#if showHP}}<span>HP {{hitPoints}} / {{maxHitPoints}}</span>{{/if}}
+              {{#if showProf}}<span>Prof {{proficiency}}</span>{{/if}}
+            </p>
+          {{/if}}
+ 
+          {{#each bookSections as |section|}}
+            <section class="npc-card-book-block">
+              <h2 class="npc-card-book-banner">
+                <span class="npc-card-book-tag"><span>{{section.title}}</span></span>
+              </h2>
+              {{#each section.paragraphs as |para|}}
+                <p class="npc-card-book-text {{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+              {{/each}}
+            </section>
+          {{/each}}
+ 
+        </section>
+ 
+      </div>
+ 
+    </main>
+ 
+ 
+  {{else if isScroll}}
+ 
+    <!-- SCROLL: unrolled parchment between wooden rollers -->
+ 
+    <main class="npc-card-scroll">
+ 
+      <div class="npc-card-scroll-roller"></div>
+ 
+      <div class="npc-card-scroll-paper">
+ 
+        <header class="npc-card-scroll-head">
+ 
+          <figure class="npc-card-scroll-portrait">
+            <img src="{{portrait}}" alt="{{actorName}}">
+          </figure>
+ 
+          <h1>{{actorName}}</h1>
+ 
+          {{#if subtitle}}
+            <p class="npc-card-scroll-subtitle">{{subtitle}}</p>
+          {{/if}}
+ 
+        </header>
+ 
+        {{#if stats.length}}
+          <div class="npc-card-scroll-stats">
+            {{#each stats as |stat|}}
+              <div class="npc-card-scroll-stat">
+                <b>{{stat.label}}</b>
+                <span>{{stat.value}}</span>
+                <i>{{stat.mod}}</i>
+              </div>
+            {{/each}}
+          </div>
+        {{/if}}
+ 
+        {{#if showAnyBadge}}
+          <p class="npc-card-scroll-vitals">
+            {{#if showAC}}<span>Armor Class {{armorClass}}</span>{{/if}}
+            {{#if showHP}}<span>Hit Points {{hitPoints}} / {{maxHitPoints}}</span>{{/if}}
+            {{#if showProf}}<span>Proficiency {{proficiency}}</span>{{/if}}
+          </p>
+        {{/if}}
+ 
+        {{#each sections as |section|}}
+          <section class="npc-card-scroll-section">
+            <h2>{{section.title}}</h2>
+            {{#each section.paragraphs as |para|}}
+              <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+            {{/each}}
+          </section>
+        {{/each}}
+ 
+      </div>
+ 
+      <div class="npc-card-scroll-roller"></div>
+ 
+    </main>
+ 
+ 
+  {{else if isTablet}}
+ 
+    <!-- STONE TABLET: carved stele with gold-lit inscriptions -->
+ 
+    <main class="npc-card-tablet">
+ 
+      <div class="npc-card-tablet-slab">
+ 
+        <header class="npc-card-tablet-head">
+          <h1>{{actorName}}</h1>
+ 
+          {{#if subtitle}}
+            <p>{{subtitle}}</p>
+          {{/if}}
+        </header>
+ 
+        <figure class="npc-card-tablet-portrait">
+          <img src="{{portrait}}" alt="{{actorName}}">
+        </figure>
+ 
+        {{#if stats.length}}
+          <div class="npc-card-tablet-stats">
+            {{#each stats as |stat|}}
+              <div class="npc-card-tablet-stat">
+                <b>{{stat.label}}</b>
+                <span>{{stat.value}}</span>
+                <i>{{stat.mod}}</i>
+              </div>
+            {{/each}}
+          </div>
+        {{/if}}
+ 
+        {{#if showAnyBadge}}
+          <p class="npc-card-tablet-vitals">
+            {{#if showAC}}<span>AC {{armorClass}}</span>{{/if}}
+            {{#if showHP}}<span>HP {{hitPoints}} / {{maxHitPoints}}</span>{{/if}}
+            {{#if showProf}}<span>Prof {{proficiency}}</span>{{/if}}
+          </p>
+        {{/if}}
+ 
+        {{#each sections as |section|}}
+          <section class="npc-card-tablet-section">
+            <h2>{{section.title}}</h2>
+            {{#each section.paragraphs as |para|}}
+              <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+            {{/each}}
+          </section>
+        {{/each}}
+ 
+      </div>
+ 
+    </main>
+ 
+ 
+  {{else if isGuild}}
+ 
+    <!-- GUILD CARD: compact leather and brass registry card -->
+ 
+    <main class="npc-card-guild">
+ 
+      <div class="npc-card-guild-card">
+ 
+        <header class="npc-card-guild-top">
+ 
+          <figure class="npc-card-guild-portrait">
+            <img src="{{portrait}}" alt="{{actorName}}">
+          </figure>
+ 
+          <div class="npc-card-guild-id">
+            <p class="npc-card-guild-label">Registered</p>
+            <h1>{{actorName}}</h1>
+ 
+            {{#if subtitle}}
+              <p class="npc-card-guild-subtitle">{{subtitle}}</p>
+            {{/if}}
+ 
+            {{#if showAnyBadge}}
+              <div class="npc-card-guild-vitals">
+                {{#if showAC}}<span><b>AC</b> {{armorClass}}</span>{{/if}}
+                {{#if showHP}}<span><b>HP</b> {{hitPoints}} / {{maxHitPoints}}</span>{{/if}}
+                {{#if showProf}}<span><b>PROF</b> {{proficiency}}</span>{{/if}}
+              </div>
+            {{/if}}
+          </div>
+ 
+        </header>
+ 
+        {{#if stats.length}}
+          <div class="npc-card-guild-stats">
+            {{#each stats as |stat|}}
+              <div class="npc-card-guild-stat">
+                <b>{{stat.label}}</b>
+                <span>{{stat.value}}</span>
+                <i>{{stat.mod}}</i>
+              </div>
+            {{/each}}
+          </div>
+        {{/if}}
+ 
+        <div class="npc-card-guild-notes">
+          {{#each sections as |section|}}
+            <section class="npc-card-guild-section">
+              <h2>{{section.title}}</h2>
+              {{#each section.paragraphs as |para|}}
+                <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+              {{/each}}
+            </section>
+          {{/each}}
+        </div>
+ 
+      </div>
+ 
+    </main>
+ 
+ 
+  {{else if isDossier}}
+ 
+    <!-- SECRET DOSSIER: informant's file with a pinned sketch and wax seal -->
+ 
+    <main class="npc-card-dossier">
+ 
+      <div class="npc-card-dossier-tab"><span>Secret Dossier</span></div>
+ 
+      <div class="npc-card-dossier-folder">
+ 
+        <div class="npc-card-dossier-sheet">
+ 
+          <div class="npc-card-dossier-seal"><span>Secret</span></div>
+ 
+          <header class="npc-card-dossier-head">
+ 
+            <figure class="npc-card-dossier-photo">
+              <span class="npc-card-dossier-pin"></span>
+              <img src="{{portrait}}" alt="{{actorName}}">
+            </figure>
+ 
+            <div class="npc-card-dossier-subject">
+              <p class="npc-card-dossier-label">Subject</p>
+              <h1>{{actorName}}</h1>
+ 
+              {{#if subtitle}}
+                <p class="npc-card-dossier-aka">{{subtitle}}</p>
+              {{/if}}
+ 
+              {{#if showAnyBadge}}
+                <dl class="npc-card-dossier-vitals">
+                  {{#if showAC}}<div><dt>Armor Class</dt><dd>{{armorClass}}</dd></div>{{/if}}
+                  {{#if showHP}}<div><dt>Hit Points</dt><dd>{{hitPoints}} / {{maxHitPoints}}</dd></div>{{/if}}
+                  {{#if showProf}}<div><dt>Proficiency</dt><dd>{{proficiency}}</dd></div>{{/if}}
+                </dl>
+              {{/if}}
+            </div>
+ 
+          </header>
+ 
+          {{#if stats.length}}
+            <dl class="npc-card-dossier-stats">
+              {{#each stats as |stat|}}
+                <div>
+                  <dt>{{stat.label}}</dt>
+                  <dd>{{stat.value}} <small>({{stat.mod}})</small></dd>
+                </div>
+              {{/each}}
+            </dl>
+          {{/if}}
+ 
+          {{#each sections as |section|}}
+            <section class="npc-card-dossier-section">
+              <h2>{{section.title}}</h2>
+              {{#each section.paragraphs as |para|}}
+                <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+              {{/each}}
+            </section>
+          {{/each}}
+ 
+        </div>
+ 
+      </div>
+ 
+    </main>
+ 
+ 
+  {{else}}
+ 
+    <!-- WANTED: weathered poster -->
+ 
+    <main class="npc-card-wanted">
+ 
+      <div class="npc-card-wanted-paper">
+ 
+        <header class="npc-card-wanted-head">
+          <p class="npc-card-wanted-stars">&#9733; &#9733; &#9733;</p>
+          <h1 class="npc-card-wanted-title">Wanted</h1>
+        </header>
+ 
+        <figure class="npc-card-wanted-photo">
+          <img src="{{portrait}}" alt="{{actorName}}">
+        </figure>
+ 
+        <div class="npc-card-wanted-name">
+          <h2>{{actorName}}</h2>
+ 
+          {{#if subtitle}}
+            <p>{{subtitle}}</p>
+          {{/if}}
+        </div>
+ 
+        {{#if showAnyStat}}
+          <div class="npc-card-wanted-description">
+ 
+            {{#each stats as |stat|}}
+              <div>
+                <b>{{stat.label}}</b>
+                <span>{{stat.value}} <small>{{stat.mod}}</small></span>
+              </div>
+            {{/each}}
+ 
+            {{#if showAC}}<div><b>AC</b><span>{{armorClass}}</span></div>{{/if}}
+            {{#if showHP}}<div><b>HP</b><span>{{hitPoints}} / {{maxHitPoints}}</span></div>{{/if}}
+            {{#if showProf}}<div><b>PROF</b><span>{{proficiency}}</span></div>{{/if}}
+ 
+          </div>
+        {{/if}}
+ 
+        <div class="npc-card-wanted-sections">
+          {{#each sections as |section|}}
+            <section class="npc-card-wanted-section">
+              <h3>{{section.title}}</h3>
+              {{#each section.paragraphs as |para|}}
+                <p class="{{#if para.quote}}is-quote{{/if}}">{{para.text}}</p>
+              {{/each}}
+            </section>
+          {{/each}}
+        </div>
+ 
+      </div>
+ 
+    </main>
+ 
+  {{/if}}
+ 
+</article>
+ 

@@ -1,0 +1,21 @@
+{
+  "id": "npc-cards",
+  "title": "NPC Cards",
+  "description": "NPC/monster cards with GM-controlled, per-section visibility for players.",
+  "version": "0.3.1",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/npc-cards.css"
+  ],
+  "authors": [
+    {
+      "name": "Ydejna"
+    }
+  ]
+}

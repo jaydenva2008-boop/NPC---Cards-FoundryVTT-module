@@ -1,0 +1,207 @@
+
+<form class="npc-card" autocomplete="off">
+
+  <div class="npc-card-layout">
+
+    <!-- =================================
+         LEFT COLUMN: NPC PORTRAIT
+         ================================= -->
+
+    <aside class="npc-card-sidebar">
+
+      <img
+        class="portrait"
+        src="{{actor.img}}"
+        alt="{{actor.name}}"
+      >
+
+    </aside>
+
+
+    <!-- =================================
+         RIGHT COLUMN: NPC INFORMATION
+         ================================= -->
+
+    <main class="npc-card-content">
+
+      <!-- NPC NAME -->
+
+      <header class="npc-card-header">
+        <h1>{{actor.name}}</h1>
+      </header>
+
+
+      <!-- GM CONTROLS -->
+
+      {{#if isGM}}
+
+        <label class="stats-toggle">
+
+          <input
+            type="checkbox"
+            data-action="toggleStats"
+            {{#if showStats}}checked{{/if}}
+          >
+
+          Show stat block to players
+
+        </label>
+
+      {{/if}}
+
+
+      <!-- =================================
+           STAT BLOCK
+           ================================= -->
+
+      {{#if canSeeStats}}
+
+        <section class="stat-block">
+
+          <!-- ARMOR CLASS -->
+
+          <div class="stat">
+            <span>Armor Class</span>
+            <strong>{{system.attributes.ac.value}}</strong>
+          </div>
+
+
+          <!-- HIT POINTS -->
+
+          <div class="stat">
+            <span>Hit Points</span>
+
+            <strong>
+              {{system.attributes.hp.value}}
+              /
+              {{system.attributes.hp.max}}
+            </strong>
+          </div>
+
+
+          <!-- ABILITY SCORES -->
+
+          <div class="abilities">
+
+            {{#each system.abilities as |ability key|}}
+
+              <div class="ability">
+
+                <span class="ability-key">
+                  {{key}}
+                </span>
+
+                <strong class="ability-value">
+                  {{ability.value}}
+                </strong>
+
+              </div>
+
+            {{/each}}
+
+          </div>
+
+        </section>
+
+      {{/if}}
+
+
+      <!-- =================================
+           CUSTOM INFORMATION SECTIONS
+           ================================= -->
+
+      <section class="sections">
+
+        {{#each sections as |section|}}
+
+          <div
+            class="npc-section"
+            data-section-id="{{section.id}}"
+          >
+
+            {{#if ../isGM}}
+
+              <!-- SECTION TITLE -->
+
+              <input
+                class="section-label"
+                type="text"
+                name="sections.{{section.id}}.label"
+                value="{{section.label}}"
+                placeholder="Section title"
+              >
+
+
+              <!-- SECTION CONTENT -->
+
+              <textarea
+                name="sections.{{section.id}}.text"
+                rows="4"
+                placeholder="Write information here..."
+              >{{section.text}}</textarea>
+
+
+              <!-- VISIBILITY AND REMOVE -->
+
+              <div class="section-footer">
+
+                <label>
+
+                  <input
+                    type="checkbox"
+                    name="sections.{{section.id}}.public"
+                    {{#if section.public}}checked{{/if}}
+                  >
+
+                  Visible to players
+
+                </label>
+
+
+                <button
+                  type="button"
+                  data-action="removeSection"
+                >
+                  Remove
+                </button>
+
+              </div>
+
+            {{else}}
+
+              <!-- PLAYER VIEW -->
+
+              <h3>{{section.label}}</h3>
+
+              <p>{{section.text}}</p>
+
+            {{/if}}
+
+          </div>
+
+        {{/each}}
+
+      </section>
+
+
+      <!-- =================================
+           ADD NEW SECTION
+           ================================= -->
+
+      {{#if isGM}}
+
+        <button
+          type="button"
+          data-action="addSection"
+          class="add-section"
+        >
+          + Add Section
+        </button>
+
+      {{/if}}
+
+    </main>
+
+  </div>
+
+</form>
