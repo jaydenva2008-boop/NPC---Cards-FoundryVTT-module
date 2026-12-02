@@ -8,6 +8,7 @@ Open any NPC with the D&D 5e NPC Sheet + NPC Card sheet and use the NPC Card tab
 - Save & Preview - saves the card and opens it exactly as your players will see it, while the editor stays open.
 - Live updates - open player cards refresh the moment you save or when the NPC's HP, portrait or name changes.
 - Private by design - your notes live in a GM-only journal. Only the sections you mark as public are published to the actor.
+- Switch designs any time; your text stays as it is. Card windows size themselves to each design and adapt when resized.
 
 # For players
 Players who open an NPC get the card automatically. No setup needed.
